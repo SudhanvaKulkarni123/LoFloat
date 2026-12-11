@@ -10,8 +10,10 @@ echo "==> Updating git submodules..."
 git submodule update --init --recursive
 
 # ---- 1. C++ headers via CMake ----
+# CMakeLists.txt already honors $CUDA_HOME (falling back to /usr/local/cuda)
+# when LOFLOAT_USE_CUDA=1 is set, so nothing CUDA-specific needs to happen here.
 echo "==> Installing C++ headers..."
-cmake -B build -DCUDAToolkit_ROOT=/usr/local/cuda-13.2
+cmake -B build
 cmake --build build
 
 # ---- 2. Python/Torch extension ----
